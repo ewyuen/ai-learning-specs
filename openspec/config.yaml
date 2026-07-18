@@ -1,0 +1,54 @@
+schema: spec-driven
+
+# In your application repo's .openspec.yaml
+store: "learning-spec"
+
+context: |
+  OpenSpec is the source of truth for architectural intent, design specs, and the roadmap for this repository.
+  The canonical implementation lives in `phase-1/`; `openspec/` should drive major changes through specs and designs before implementation.
+
+  Operational constraints:
+  - Always run commands from the repository root. The Phase 1 scripts use relative paths and can fail if run from inside `phase-1/`.
+  - Use `rtk` as a prefix for shell commands when possible.
+  - Use `uv` as the package manager.
+  - Sync dependencies with `uv sync`.
+  - The Phase 1 app requires `OPENAI_API_KEY` in `phase-1/.env`.
+
+  Phase 1 entrypoints:
+  - `uv run phase-1/step1.py`
+  - `uv run phase-1/step2.py`
+  - `uv run phase-1/step3.py`
+  - `uv run phase-1/step4.py`
+  - `uv run uvicorn phase-1.app:app --reload`
+  - `curl -X POST http://127.0.0.1:8000/query -H "Content-Type: application/json" -d '{"question": "How many vacation days do I get?"}'`
+
+  Repository context:
+  - `openspec/` is the primary source of truth for architectural intent, design specs, and the 5-day roadmap.
+  - `phase-1/` contains the current RAG prototype backend.
+  - `phase-1/ingest_docs/` is the document corpus used for retrieval.
+  - `phase-1/chroma_db/` is the persisted Chroma vector store.
+
+  Development workflow:
+  - Follow the spec-first approach in `openspec/`; major changes should be preceded by a spec or design document.
+  - When implementing new features, consult the existing Phase 1 patterns.
+  - Every new feature, user-facing endpoint, or phase capability MUST include BDD integration testing using `pytest-bdd` (feature files in `tests/features/`, step definitions in `tests/step_defs/`).
+  - Before completing any capability or milestone, update the relevant `README.md` file (e.g. `phase-1/README.md`, `phase-3/README.md`, etc.) with detailed, reproducible setup, execution, and verification commands if instructions have changed or been added.
+  - Tasks marked `[Human Verification]` must remain unchecked until a person validates them.
+  - Any new tools must be organized into a `tools/` subfolder, and any new Model Context Protocol (MCP) components must be placed in an `mcps/` subfolder.
+
+rules:
+  proposal:
+    - Keep proposals aligned with the repo's spec-first workflow.
+    - Include supporting spec or design artifacts in `openspec/` for major changes.
+  design:
+    - Reflect the existing Phase 1 implementation patterns and repository structure.
+    - Document BDD test layouts (feature files in `tests/features/` and step definitions in `tests/step_defs/`) for any new capabilities.
+    - Organize any new tools in a dedicated `tools` subfolder, and any new Model Context Protocol (MCP) servers/configurations in an `mcps` subfolder.
+  tasks:
+    - Break work into concrete, verifiable steps.
+    - Include explicit verification steps for Phase 1 deliverables.
+    - Every new capability task list MUST include creating BDD tests and running/verifying they pass successfully.
+    - Every new capability task list MUST include a task to update or verify the module's `README.md` file with up-to-date execution and test instructions if any changes occurred.
+    - Never mark `[Human Verification]` items complete; leave them for manual validation.
+
+
