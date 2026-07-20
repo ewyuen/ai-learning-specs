@@ -1,7 +1,7 @@
 schema: spec-driven
 
 # In your application repo's .openspec.yaml
-store: "learning-spec"
+store: "ai-learning-specs"
 
 context: |
   OpenSpec is the source of truth for architectural intent, design specs, and the roadmap for this repository.
